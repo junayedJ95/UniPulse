@@ -34,8 +34,8 @@ Instead of only listing tasks, UniPulse keeps courses, assignments, exams and st
 | Exam countdown |
 | Weekly study hours chart |
 | Situation-based motivational quotes |
-| Flask backend with health API and centralized error handling | Done |
-| Custom 404, 405 and 500 error pages and JSON API errors | Done |
+| Flask backend with health API and centralized error handling |
+| Custom 404, 405 and 500 error pages and JSON API errors |
 | SQLite database (courses, assignments, exams, study sessions) | In progress |
 | Assignments and exams REST API | Planned |
 | Smart priority score for the "Today" list | Planned |
