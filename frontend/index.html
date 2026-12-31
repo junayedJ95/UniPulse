@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UniPulse - A smart study planner for university students.">
+  <title>UniPulse | Smart Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">U</span>
+        <span class="brand-name">Uni<span>Pulse</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">📊 Dashboard</a>
+        <a href="#courses" class="nav-link">📚 Courses</a>
+        <a href="#assignments" class="nav-link">📝 Assignments</a>
+        <a href="#exams" class="nav-link">⏳ Exams</a>
+        <a href="#timer" class="nav-link">🍅 Study Timer</a>
+        <a href="#calendar" class="nav-link">📅 Calendar</a>
+      </nav>
+      <div class="sidebar-card">
+        <p class="muted small">Study streak</p>
+        <p class="streak">🔥 6 days</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="muted" id="today-date">Welcome back</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="theme-toggle" type="button" aria-label="Toggle theme">🌙 Theme</button>
+          <button class="btn btn-primary" type="button">+ Add Task</button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- Stats -->
+        <section class="stats" aria-label="Overview">
+          <article class="card stat">
+            <p class="muted small">Courses</p>
+            <p class="stat-value">5</p>
+          </article>
+          <article class="card stat">
+            <p class="muted small">Pending Assignments</p>
+            <p class="stat-value">7</p>
+          </article>
+          <article class="card stat">
+            <p class="muted small">Next Exam In</p>
+            <p class="stat-value">15 days</p>
+          </article>
+          <article class="card stat">
+            <p class="muted small">Study Hours (week)</p>
+            <p class="stat-value">14.5h</p>
+          </article>
+        </section>
+
+        <div class="grid">
+
+          <!-- Today list -->
+          <section class="card" id="assignments">
+            <div class="card-head">
+              <h2>Today's Focus</h2>
+              <span class="badge" id="task-progress-text">0 of 4 done</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="task-progress-bar"></div></div>
+            <ul class="task-list" id="task-list">
+              <li class="task">
+                <label><input type="checkbox"> <span>Web Programming project - frontend</span></label>
+                <span class="tag tag-high">High</span>
+              </li>
+              <li class="task">
+                <label><input type="checkbox"> <span>Statistics assignment 2</span></label>
+                <span class="tag tag-high">High</span>
+              </li>
+              <li class="task">
+                <label><input type="checkbox"> <span>Revise Database Systems chapter 4</span></label>
+                <span class="tag tag-med">Medium</span>
+              </li>
+              <li class="task">
+                <label><input type="checkbox"> <span>Read research paper notes</span></label>
+                <span class="tag tag-low">Low</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Timer -->
+          <section class="card timer-card" id="timer">
+            <div class="card-head"><h2>Study Timer</h2><span class="badge">Pomodoro</span></div>
+            <p class="timer-display" id="timer-display">25:00</p>
+            <p class="muted small center" id="timer-status">Ready to focus</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="timer-start" type="button">Start</button>
+              <button class="btn btn-ghost" id="timer-reset" type="button">Reset</button>
+            </div>
+          </section>
+
+          <!-- Exams -->
+          <section class="card" id="exams">
+            <div class="card-head"><h2>Upcoming Exams</h2></div>
+            <ul class="exam-list">
+              <li class="exam">
+                <div><p class="exam-name">Web Programming</p><p class="muted small">15 Jan 2027</p></div>
+                <span class="countdown" data-date="2027-01-15">--</span>
+              </li>
+              <li class="exam">
+                <div><p class="exam-name">Statistics</p><p class="muted small">22 Jan 2027</p></div>
+                <span class="countdown" data-date="2027-01-22">--</span>
+              </li>
+              <li class="exam">
+                <div><p class="exam-name">Database Systems</p><p class="muted small">29 Jan 2027</p></div>
+                <span class="countdown" data-date="2027-01-29">--</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Weekly chart -->
+          <section class="card" id="courses">
+            <div class="card-head"><h2>Weekly Study Hours</h2></div>
+            <div class="bars" role="img" aria-label="Weekly study hours chart">
+              <div class="bar-col"><div class="bar" style="height:40%"></div><span>Sat</span></div>
+              <div class="bar-col"><div class="bar" style="height:65%"></div><span>Sun</span></div>
+              <div class="bar-col"><div class="bar" style="height:50%"></div><span>Mon</span></div>
+              <div class="bar-col"><div class="bar" style="height:85%"></div><span>Tue</span></div>
+              <div class="bar-col"><div class="bar" style="height:60%"></div><span>Wed</span></div>
+              <div class="bar-col"><div class="bar" style="height:30%"></div><span>Thu</span></div>
+              <div class="bar-col"><div class="bar" style="height:20%"></div><span>Fri</span></div>
+            </div>
+          </section>
+
+          <!-- Quote -->
+          <section class="card quote-card">
+            <div class="card-head"><h2>Daily Motivation</h2><span class="badge" id="quote-tag">Deadline mode</span></div>
+            <blockquote id="quote-text">"The secret of getting ahead is getting started."</blockquote>
+            <p class="muted small" id="quote-author">- Mark Twain</p>
+            <button class="btn btn-ghost" id="quote-btn" type="button">New quote</button>
+          </section>
+
+          <!-- Calendar / Weather -->
+          <section class="card" id="calendar">
+            <div class="card-head"><h2>Holidays and Weather</h2><span class="badge">Live API soon</span></div>
+            <div class="info-row"><span>🌤️ Dhaka</span><strong>26°C, Partly cloudy</strong></div>
+            <div class="info-row"><span>🎉 Next holiday</span><strong>International Mother Language Day</strong></div>
+            <div class="info-row"><span>📅 Date</span><strong>21 Feb 2027</strong></div>
+            <p class="muted small note">Weather and holiday data will connect to Open-Meteo and Nager.Date APIs through the Flask backend.</p>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>
+          <strong>UniPulse</strong>
+          <p class="muted small">A smart study planner for university students.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Features</a>
+          <a href="https://github.com/junayedJ95/UniPulse" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="muted small">&copy; 2027 UniPulse. Built with HTML, CSS, JavaScript and Flask.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
